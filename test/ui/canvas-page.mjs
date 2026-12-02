@@ -248,6 +248,8 @@ async function functional(browser) {
     await page.waitForFunction(() => window.kaganStub.sent().length === 1);
     const sent = await page.evaluate(() => window.kaganStub.sent()[0]);
     check("f. Send passes the note and thread to the plugin", sent.threadId === "thr_other" && sent.note === "Tidy the labels", JSON.stringify(sent));
+    const sentToast = await page.locator(".cv-toast", { hasText: "Pasted" }).innerText();
+    check("f. Send says it pasted the note, without pressing Enter", /Pasted into the thread/.test(sentToast), sentToast);
     const sendCaption = await page.locator(".cv-caption").innerText();
     check("f. Send panel says it pastes without pressing Enter", /Pastes your note/.test(sendCaption), sendCaption);
 

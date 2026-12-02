@@ -1,0 +1,25 @@
+# Changelog
+
+## Unreleased
+
+### Changed
+
+- The image copy says where the clipboard has no PNG. On Linux, the menu row is off and names macOS and Windows. The README and `DESIGN.md` give the reason.
+- The panel's CSS comes from the panel's own files. A word in the README cannot change the bundle.
+- CI: the type check, the tests, the page test and `kg plugin check` run on macOS, Windows and Linux. The check fails when `main.js` or `ui/` does not match its source.
+- The comparison note with another product is gone. `DESIGN.md` replaces `PORT.md` and describes the plugin in kagan's own words.
+
+### Removed
+
+- Exports that nothing imported.
+
+## 1.0.0
+
+- A drawing panel beside a thread: boxes, arrows, lines, text and free lines, with undo and named canvases.
+- The agent tools `canvas_read` and `canvas_edit`, the `kg canvas` commands, and the `canvas` skill.
+- Send: the note and the canvas name go into a thread, without Enter.
+- Copy as image, on macOS and Windows.
+
+## 0.1.6
+
+- The earlier canvas format. Drawings from this version open as they were.
