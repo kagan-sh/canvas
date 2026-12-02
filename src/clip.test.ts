@@ -34,13 +34,13 @@ test("the clip round-trips through the clipboard text and rejects anything else"
   const clip = copyElements(["b1", "b2", "a4"], drawing.elements);
   assert.deepEqual(decodeClip(encodeClip(clip)), clip);
   assert.equal(decodeClip("hello"), null);
-  assert.equal(decodeClip('{"bbCanvas":1,"elements":[{"type":"box"}]}'), null);
+  assert.equal(decodeClip('{"canvasClip":1,"elements":[{"type":"box"}]}'), null);
   assert.deepEqual(clipCenter(clip), { x: 200, y: 25 });
 });
 
 test("pasted text whose arrows point at boxes outside it pastes those arrows free", () => {
   const foreign = decodeClip(
-    '{"bbCanvas":1,"elements":[{"id":"b1","type":"box","x":0,"y":0,"w":10,"h":10},{"id":"a2","type":"arrow","x1":0,"y1":0,"x2":50,"y2":0,"from":"b1","to":"b9"}]}',
+    '{"canvasClip":1,"elements":[{"id":"b1","type":"box","x":0,"y":0,"w":10,"h":10},{"id":"a2","type":"arrow","x1":0,"y1":0,"x2":50,"y2":0,"from":"b1","to":"b9"}]}',
   )!;
   const pasted = applyOps(drawing, pasteOps(foreign, 0, 0));
   const arrow = pasted.doc.elements.at(-1)!;
