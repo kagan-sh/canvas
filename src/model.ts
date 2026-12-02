@@ -4,8 +4,6 @@ import { z } from "zod";
 z.config({ jitless: true });
 
 import { COLORS, WORLD_LIMIT } from "./constants.ts";
-export { COLORS } from "./constants.ts";
-export type { Color } from "./constants.ts";
 
 const coord = z.number().finite().min(-WORLD_LIMIT).max(WORLD_LIMIT);
 const color = z.enum(COLORS).optional();
@@ -54,7 +52,7 @@ const pathInput = z.strictObject({
   color,
 });
 
-export const elementInputSchema = z.discriminatedUnion("type", [
+const elementInputSchema = z.discriminatedUnion("type", [
   boxInput,
   arrowInput,
   textInput,

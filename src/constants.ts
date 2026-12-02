@@ -41,8 +41,6 @@ export const STROKE_WIDTH = 2;
 export const ARROWHEAD_SIZE = 25;
 export const ARROWHEAD_ANGLE = 20;
 
-export const CANVAS_CHANGED = "canvas-changed";
-
 /** Type that fits inside a box instead of spilling out of it. */
 export const LABEL_FONT = 18;
 export const ARROW_FONT = 16;
