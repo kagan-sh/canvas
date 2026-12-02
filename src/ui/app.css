@@ -1,4 +1,5 @@
-@import "tailwindcss";
+/* Utilities come from the panel's own sources: a word in the README must not change the bundle. */
+@import "tailwindcss" source("./");
 
 /* Kagan's theme tokens, written by the host into /__kagan/theme.css. Only these colors appear here,
    besides the eight stroke colors that come from COLORS and stay fixed. */
