@@ -29,6 +29,8 @@ Open the panel with **Canvas** in the thread header, or press ⌘⇧D (Ctrl+Shif
 
 The demo above is the real panel page with fixture data, not a screen capture.
 
+To change the source, run `npm ci`, then `npm run check`. `main.js` and `ui/` are committed build output.
+
 ## Usage
 
 | Key | Action |
@@ -58,7 +60,7 @@ A box becomes taller when you type a long label, so the label always fits. An ar
 
 The menu at the top left switches the canvas, adds a canvas, resets a canvas or deletes a canvas.
 
-**Send** at the bottom right puts your note and the command `kg canvas show <name>` into a thread. The drawing does not go with it, so a large drawing costs no tokens. Send does not press Enter. You do.
+**Send** at the bottom right puts your note and the command `kg canvas show <name>` into a thread. The drawing does not go with it, so a large drawing costs no tokens. Send does not press Enter. You press Enter.
 
 ## For agents
 

@@ -46,11 +46,6 @@ export async function pngFromSvg(markup: string): Promise<Blob> {
 
 export class TooLarge extends Error {}
 
-/** kagan writes a PNG to the clipboard on macOS and Windows only, and returns an error on Linux. */
-export function canCopyImage(userAgent: string): boolean {
-  return !/Linux/i.test(userAgent);
-}
-
 /** Sends the PNG as base64 pieces under one upload id. The plugin writes the clipboard after the last one. */
 export async function uploadPng(png: Blob): Promise<void> {
   if (png.size > PNG_MAX_BYTES) throw new TooLarge("This drawing is too big to copy as an image. Zoom to a smaller part or split it.");
