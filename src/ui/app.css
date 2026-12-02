@@ -250,6 +250,12 @@ body {
   width: 16px;
   height: 16px;
 }
+.cv-menu-note {
+  display: block;
+  font-size: 11px;
+  line-height: 1.3;
+  color: var(--muted);
+}
 .cv-truncate {
   min-width: 0;
   overflow: hidden;

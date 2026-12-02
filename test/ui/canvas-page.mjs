@@ -27,6 +27,10 @@ const THEMES = {
 
 const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8", ".woff2": "font/woff2", ".txt": "text/plain; charset=utf-8" };
 
+// kagan writes a PNG to the clipboard on macOS and Windows only, so the page picks that one row by user agent.
+const MAC_UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko)";
+const LINUX_UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/605.1.15 (KHTML, like Gecko)";
+
 function serve(theme) {
   return http.createServer((req, res) => {
     const url = new URL(req.url ?? "/", "http://x");
@@ -53,11 +57,11 @@ function check(name, ok, detail = "") {
   console.log(`${ok ? "PASS" : "FAIL"}  ${name}${detail ? `  (${detail})` : ""}`);
 }
 
-async function openPage(browser, theme, { pushContext = true, coarse = false, seed } = {}) {
+async function openPage(browser, theme, { pushContext = true, coarse = false, seed, userAgent = MAC_UA } = {}) {
   const server = serve(theme);
   await new Promise((r) => server.listen(0, "127.0.0.1", r));
   const { port } = server.address();
-  const context = await browser.newContext({ viewport: { width: 1100, height: 760 }, colorScheme: theme });
+  const context = await browser.newContext({ viewport: { width: 1100, height: 760 }, colorScheme: theme, userAgent });
   const page = await context.newPage();
   const problems = [];
   const fonts = [];
@@ -568,6 +572,20 @@ async function screenshots(browser, theme) {
   }
 }
 
+async function platformCopy(browser) {
+  const { server, context, page, problems } = await openPage(browser, "light", { userAgent: LINUX_UA });
+  try {
+    await page.locator("[aria-label='Main menu']").click();
+    const row = page.getByRole("menuitem", { name: "Copy as image" });
+    const text = await row.innerText();
+    check("l. on Linux the image copy is disabled and names the platforms that have it", (await row.isDisabled()) && /macOS or Windows/.test(text), text);
+    check("l. the Linux menu has no console errors", problems.length === 0, problems.join(" | ").slice(0, 300));
+  } finally {
+    await context.close();
+    server.close();
+  }
+}
+
 const browser = await chromium.launch();
 try {
   await functional(browser);
@@ -580,6 +598,7 @@ try {
   await savedDrag(browser, 1100);
   await undoDraw(browser);
   await bridge(browser);
+  await platformCopy(browser);
   await screenshots(browser, "light");
   await screenshots(browser, "dark");
 } finally {
