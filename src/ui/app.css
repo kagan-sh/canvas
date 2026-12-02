@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 /* Kagan's theme tokens, written by the host into /__kagan/theme.css. Only these colors appear here,
-   besides the eight stroke colors that come from COLORS and stay fixed, as in bb. */
+   besides the eight stroke colors that come from COLORS and stay fixed. */
 @font-face {
   font-family: "Nunito";
   src: url("fonts/nunito.woff2") format("woff2");
@@ -59,7 +59,7 @@ body {
   font-weight: 500;
 }
 
-/* Islands: bb's floating panels, drawn with the surface token and no purple shadow. */
+/* Islands: floating panels on the surface token, with no purple shadow. */
 .cv-island {
   background: var(--surface);
   border: 1px solid var(--line);
@@ -106,7 +106,7 @@ body {
   color: var(--muted);
 }
 
-/* Controls: one 36px size for tools, menu and zoom, as in bb. */
+/* Controls: one 36px size for tools, menu and zoom. */
 .cv-btn {
   position: relative;
   display: inline-flex;

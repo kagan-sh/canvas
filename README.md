@@ -94,7 +94,7 @@ Drawings saved by version 0.1.6 open as they were.
 - `src/ui/`: the panel page, its document session, send bar, renderers, and geometry.
 - `schemas/`: the input schemas kagan checks tool calls against.
 - `kagan.json`: the manifest.
-- `PORT.md`: what moved from the bb plugin, what differs, and what cannot move.
+- `DESIGN.md`: how the parts fit, what the plugin asks for, and its limits.
 
 Run `npm run check` for the typecheck, the tests, and both builds. The tests use
 `node --test`; `test/register-tsx.mjs` teaches it the panel's JSX. `npm run

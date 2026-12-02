@@ -3,7 +3,7 @@ import type { Rect } from "./layout.ts";
 const PAD = 32;
 
 // The drawing as a self-contained SVG: cropped to its content, with the theme's CSS variables
-// written in as colors and the font embedded, so it renders the same outside bb.
+// written in as colors and the font embedded, so it renders the same outside this page.
 export function standaloneSvg(inner: string, bounds: Rect, resolve: (name: string) => string, background: string, fontCss: string): string {
   const x = bounds.x - PAD;
   const y = bounds.y - PAD;

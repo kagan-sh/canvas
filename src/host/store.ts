@@ -2,7 +2,7 @@ import { applyOps, emptyDoc, type Doc, type Op } from "../model.ts";
 import { docOf, stepsOf, type CanvasRows, type Row, type Steps } from "./rows.ts";
 import { normalizeName } from "../text.ts";
 
-/** Undo steps kept per canvas. Matches bb's canvas. */
+/** Undo steps kept per canvas. */
 export const UNDO_DEPTH = 25;
 
 export type Store = ReturnType<typeof createStore>;
