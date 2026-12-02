@@ -56,6 +56,8 @@ To change the source, run `npm ci`, then `npm run check`. `main.js` and `ui/` ar
 | Space + drag, wheel | Pan |
 | ⌘ + wheel, ⌘+ / ⌘- | Zoom. ⌘0 resets it. Shift+1 fits the drawing |
 
+On Windows and Linux, read ⌘ as Ctrl.
+
 A box becomes taller when you type a long label, so the label always fits. An arrow from one box to another box stays with both boxes, and it goes around other boxes.
 
 The menu at the top left switches the canvas, adds a canvas, resets a canvas or deletes a canvas.
@@ -86,7 +88,7 @@ The `canvas` skill teaches an agent to draw a readable diagram. Undo covers agen
 | --- | --- |
 | macOS | Supported |
 | Windows | Supported |
-| Linux | Supported. **Copy as image** is not available: the system clipboard has no PNG on Linux. The menu row is off, and it names the two systems that have it. |
+| Linux | Supported on X11. A Wayland-only session needs XWayland for the panel. **Copy as image** is off: the system clipboard has no PNG on Linux. The menu row names the two systems that have it. |
 
 The panel is a web page, so `kg ui` cannot drive it or take a screenshot of it. The tests drive the built page in headless Chromium with `npm run test:ui`. CI runs the type check, the tests, the page test and `kg plugin check` on macOS, Windows and Linux.
 

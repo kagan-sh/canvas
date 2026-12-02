@@ -35,6 +35,8 @@ the store see the result.
 
 ## Limits
 
+- A web panel on Linux needs an X11 window. In a Wayland-only session, kagan says
+  "The browser needs an X11 window. On Wayland, start kagan where DISPLAY is set (XWayland)."
 - The clipboard takes a PNG on macOS and Windows only. kagan returns an error on Linux,
   so the menu row is disabled there and says why.
 - The page renders, so `kg ui` cannot drive it. `test/ui/canvas-page.mjs` drives the built
