@@ -1,103 +1,103 @@
-# Canvas
+<h3 align="center">
+  <img src="docs/assets/logo.svg" width="80" alt="Canvas" /><br />
+  Canvas
+</h3>
 
-A drawing canvas in the thread's side panel. You draw boxes, arrows, lines,
-text, and freehand strokes. Agents read the same drawing as text and draw on it
-too. Every change shows in the panel at once.
+<p align="center">A shared drawing canvas for kagan.</p>
+
+<p align="center">
+  <a href="#install">Install</a> · <a href="#usage">Guide</a> · <a href="https://kagan.sh">kagan.sh</a>
+</p>
+
+<p align="center">
+  <img src="docs/assets/demo.gif" alt="Canvas in kagan" width="900" />
+</p>
+
+---
+
+Canvas is a [kagan](https://kagan.sh) plugin. It adds a drawing panel beside a thread. The panel holds boxes, arrows, lines, text and free lines. An agent reads the same drawing as text, and it draws on the canvas too. Each change shows in the panel at once.
 
 ## Install
 
 ```sh
-npm install
-npm run check        # typecheck, tests, and both builds
-kg plugin install .
+kg plugin install git:https://github.com/kagan-sh/canvas@main
 ```
 
-After you change the source, run `npm run build` and reinstall, or use
-`kg plugin dev .` while you work.
+Approve **database**, **threads** and **clipboard write** in the window. Kagan enables the plugin.
 
-`main.js` and `ui/` are built output and are committed. What is in git is what runs.
+Open the panel with **Canvas** in the thread header, or press ⌘⇧D (Ctrl+Shift+D on Windows and Linux).
 
-## Open it
+The demo above is the real panel page with fixture data, not a screen capture.
 
-Click **Canvas** in the thread header, or press ⌘⇧D. Each project has its own
-canvas by default. The menu (top left) switches canvases, makes a new one,
-clears one, or deletes one.
+To change the source, run `npm ci`, then `npm run check`. `main.js` and `ui/` are committed build output.
 
-## Draw
+## Usage
 
-| Key | Does |
+| Key | Action |
 | --- | --- |
 | `V` or `1` | Select and move |
-| `H` | Hand: drag to pan |
-| `R` or `2` | Rectangle. Hold Shift for a square |
-| `A` or `5` | Arrow. Drag from one box to another to connect them |
+| `H` | Pan |
+| `R` or `2` | Box |
+| `A` or `5` | Arrow. Drag from a box to a box to connect them |
 | `L` or `6` | Line |
-| `P` or `7` | Freehand |
-| `T` or `8` | Text. Click a box or an arrow to label it |
+| `P` or `7` | Free line |
+| `T` or `8` | Text. Click a box or an arrow to add a label |
 | `E` or `0` | Eraser |
-| `Q` | Keep the tool after drawing |
-| Shift while drawing | Square box, or arrow snapped to 15° steps |
-| Double-click | Edit the label of the box, arrow, or text under the pointer. On empty canvas, add text |
-| Enter | Edit the label of the selected element |
-| Esc | Finish text, drop the selection, back to Select |
-| ⌘A | Select everything. Then Delete clears the canvas |
-| ⌘C, ⌘X, ⌘V | Copy, cut, paste at the pointer. Arrows between copied boxes stay connected. Other text pastes as a text element |
+| `Q` | Keep the tool after you draw |
+| Shift while you draw | Square box, or an arrow in 15° steps |
+| Double-click | Change the label, or add text on an empty canvas |
+| Enter | Change the label of the selected element |
+| Esc | End the text, clear the selection, go to Select |
+| ⌘A | Select all. Then Delete clears the canvas |
+| ⌘C, ⌘X, ⌘V | Copy, cut, paste at the pointer |
 | ⌘D | Duplicate the selection |
-| ⌘Z, ⌘⇧Z | Undo, redo (Ctrl+Y redoes too) |
-| Arrow keys | Nudge the selection. Shift moves farther |
-| Space + drag, middle drag, wheel | Pan |
-| ⌘ + wheel, ⌘+ / ⌘- | Zoom. ⌘0 resets it, Shift+1 fits the drawing |
+| ⌘Z, ⌘⇧Z | Undo, redo |
+| Arrow keys | Move the selection. Shift moves farther |
+| Space + drag, wheel | Pan |
+| ⌘ + wheel, ⌘+ / ⌘- | Zoom. ⌘0 resets it. Shift+1 fits the drawing |
 
-A box grows taller as you type its label, so the label always fits. An arrow
-drawn from one box to another sticks to both. It routes on right angles around
-the other boxes and text, keeps off the lines other arrows take, and follows the
-boxes when they move. An arrow label sits on a clear stretch of its own line. When nothing is
-clear it takes the least-bad stretch and the edit says it covers another
-arrow; when there is no room at all it stays hidden. Deleting a box deletes its arrows.
+On Windows and Linux, read ⌘ as Ctrl.
 
-## Agents and the CLI
+A box becomes taller when you type a long label, so the label always fits. An arrow from one box to another box stays with both boxes, and it goes around other boxes.
 
-**Copy as image** in the menu puts a PNG of the whole drawing on the clipboard,
-cropped to the drawing.
+The menu at the top left switches the canvas, adds a canvas, resets a canvas or deletes a canvas.
 
-**Send** (bottom right) pastes a short note into a thread you pick: your
-message, and the command that shows the canvas. The drawing itself is not
-pasted, so a big drawing costs no tokens until the agent reads it. Send does
-not press Enter; you do.
+**Send** at the bottom right puts your note and the command `kg canvas show <name>` into a thread. The drawing does not go with it, so a large drawing costs no tokens. Send does not press Enter. You press Enter.
+
+## For agents
+
+The plugin adds two tools:
+
+| Tool | Job |
+| --- | --- |
+| `canvas_read` | Lists the canvases, or prints one canvas as one line per element |
+| `canvas_edit` | Applies a list of changes, all or nothing, and returns the new ids and the lines that changed |
+
+Two commands give the same text:
 
 ```sh
-kg canvas list           # the canvases
-kg canvas show <name>    # a summary line, then one line per element
+kg canvas list
+kg canvas show <name>
 ```
 
-Agents also get two tools. `canvas_read` prints the same text as
-`kg canvas show`. `canvas_edit` applies a list of changes, all or nothing. The
-`canvas` skill in `skills/canvas/SKILL.md` teaches agents how to draw a readable
-diagram.
+The `canvas` skill teaches an agent to draw a readable diagram. Undo covers agent edits too. Each canvas keeps 25 steps.
 
-Undo and redo cover agent edits too. Each canvas keeps 25 steps.
+## Platforms
 
-Drawings saved by version 0.1.6 open as they were.
+| System | Result |
+| --- | --- |
+| macOS | Supported |
+| Windows | Supported |
+| Linux | Supported on X11. A Wayland-only session needs XWayland for the panel. **Copy as image** is off: kagan cannot put a PNG on the clipboard on Linux. The menu row names the two systems that have it. |
 
-## Files
+The panel is a web page, so `kg ui` cannot drive it or take a screenshot of it. The tests drive the built page in headless Chromium with `npm run test:ui`. CI runs the type check, the tests, the page test and `kg plugin check` on macOS, Windows and Linux.
 
-- `src/main.ts`: the plugin's job loop and the calls into kagan.
-- `src/host/actions.ts`: the agent tools, the CLI, and the page's calls, with the host passed in.
-- `src/host/store.ts`, `rows.ts`, `sql.ts`: saved canvases, their row contract, undo, and the SQLite adapter.
-- `src/host/names.ts`, `bridge.ts`, `upload.ts`: the default canvas name, page-message checks, and PNG pieces.
-- `src/text.ts`: the text agents read, and the diff an edit returns.
-- `src/model.ts`: elements, ops, and the document schema.
-- `src/diagram.ts`, `layout.ts`, `route.ts`: what agents read, text measurement, and arrow routes.
-- `src/clip.ts`, `export.ts`: copy and paste, and SVG export.
-- `src/ui/gesture.ts`, `sketch.ts`: zoom and fit, and the hand-drawn look.
-- `src/protocol.ts`: the messages between the page and the plugin, and their checks.
-- `src/ui/`: the panel page, its document session, send bar, renderers, and geometry.
-- `schemas/`: the input schemas kagan checks tool calls against.
-- `kagan.json`: the manifest.
-- `PORT.md`: what moved from the bb plugin, what differs, and what cannot move.
+## Docs
 
-Run `npm run check` for the typecheck, the tests, and both builds. The tests use
-`node --test`; `test/register-tsx.mjs` teaches it the panel's JSX. `npm run
-test:ui` drives the built page in Chromium; it needs Playwright (`npm i -D
-playwright`) or `CANVAS_UI_PLAYWRIGHT` set to its `index.mjs`, and writes
-screenshots under `test/ui/screenshots/`.
+- [How the plugin is built](DESIGN.md): parts, powers and limits
+- [Changelog](CHANGELOG.md)
+- [Security](SECURITY.md)
+
+## License
+
+MIT

@@ -60,11 +60,11 @@ export function clipCenter(clip: Element[]): { x: number; y: number } {
   return bounds === null ? { x: 0, y: 0 } : { x: bounds.x + bounds.w / 2, y: bounds.y + bounds.h / 2 };
 }
 
-const clipSchema = z.object({ bbCanvas: z.literal(1), elements: z.array(elementSchema).min(1) });
+const clipSchema = z.object({ canvasClip: z.literal(1), elements: z.array(elementSchema).min(1) });
 
-/** The clipboard holds this JSON. The `bbCanvas: 1` tag lets decodeClip tell a copied clip from other text. */
+/** The clipboard holds this JSON. The `canvasClip: 1` tag lets decodeClip tell a copied clip from other text. */
 export function encodeClip(clip: Element[]): string {
-  return JSON.stringify({ bbCanvas: 1, elements: clip });
+  return JSON.stringify({ canvasClip: 1, elements: clip });
 }
 
 export function decodeClip(text: string): Element[] | null {

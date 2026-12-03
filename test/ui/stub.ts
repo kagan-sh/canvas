@@ -114,7 +114,7 @@ function handle(request: Request) {
         return;
       case "send":
         sent.push({ name: request.name, threadId: request.threadId, note: request.note });
-        ok(id, {});
+        ok(id, { sent: true });
         return;
       case "pngChunk":
         pngParts.push({ index: request.index, last: request.last, data: request.data });

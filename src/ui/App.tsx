@@ -67,6 +67,7 @@ import { useDocument } from "./useDocument.ts";
 import { toast, Toasts } from "./toast.tsx";
 import { errorMessage } from "../errors.ts";
 import { embeddedFontCss, pngFromSvg, TooLarge, uploadPng } from "./png.ts";
+import { canCopyImage, modKey } from "./platform.ts";
 import { useCoarsePointer, useTheme } from "./theme.ts";
 
 /** Toolbar tools with their keys. Shapes the canvas does not model are left out. */
@@ -96,6 +97,9 @@ const isField = (target: EventTarget | null) => /^(INPUT|TEXTAREA|SELECT)$/.test
 function Canvas() {
   const theme = useTheme();
   const coarse = useCoarsePointer();
+  // kagan puts a PNG on the clipboard on macOS and Windows only, so the row says so where it cannot.
+  const agent = globalThis.navigator?.userAgent ?? "";
+  const imageCopy = canCopyImage(agent);
   const [tool, setTool] = useState<Tool>("select");
   const [locked, setLocked] = useState(false);
   const [color, setColor] = useState<Color>("default");
@@ -925,7 +929,7 @@ function Canvas() {
       {doc !== null && doc.elements.length === 0 && editing === null && drag === null ? (
         <div className="cv-empty" style={{ fontFamily: FONT_FAMILY }}>
           <div className="cv-empty-title">Pick a tool &amp; start drawing!</div>
-          <div className="cv-empty-line">{narrow ? "Hold ⌘ and scroll to zoom. Two fingers move the canvas." : "Agents draw here too. Send the canvas to a thread below."}</div>
+          <div className="cv-empty-line">{narrow ? `Hold ${modKey(agent)} and scroll to zoom. Two fingers move the canvas.` : "Agents draw here too. Send the canvas to a thread below."}</div>
         </div>
       ) : null}
 
@@ -1065,11 +1069,21 @@ function Canvas() {
               Zoom to fit
               <span className="cv-shortcut">Shift+1</span>
             </button>
-            <button type="button" role="menuitem" className="cv-menu-item" onClick={() => void copyImage()}>
+            <button
+              type="button"
+              role="menuitem"
+              className="cv-menu-item"
+              disabled={!imageCopy}
+              title={imageCopy ? undefined : "kagan puts a PNG on the clipboard on macOS and Windows only."}
+              onClick={() => void copyImage()}
+            >
               <span className="cv-check">
                 <DuplicateIcon />
               </span>
-              Copy as image
+              <span>
+                Copy as image
+                {imageCopy ? null : <span className="cv-menu-note">macOS or Windows</span>}
+              </span>
             </button>
             <button type="button" role="menuitem" className="cv-menu-item" onClick={clear}>
               <span className="cv-check">

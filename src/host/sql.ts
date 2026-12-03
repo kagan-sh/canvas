@@ -9,7 +9,7 @@ export type SqlDatabase = {
 
 /**
  * The table 0.1.6 created. Keep this statement exactly: `migrate` is append-only, and saved
- * canvases load from this table. Its columns are the same ones bb's canvas uses.
+ * canvases load from this table. The row contract in rows.ts reads these columns.
  */
 export const CREATE_DIAGRAMS = `CREATE TABLE IF NOT EXISTS diagrams (
       name TEXT PRIMARY KEY,

@@ -4,6 +4,9 @@
   "private": true,
   "type": "module",
   "description": "A drawing canvas in the thread's side panel. You draw, agents draw, and you send what you see to any thread.",
+  "engines": {
+    "node": ">=22.18"
+  },
   "scripts": {
     "build": "npm run build:main && npm run build:ui",
     "build:main": "esbuild src/main.ts --bundle --format=esm --target=es2022 --external:kagan/* --external:gpui-kit --external:gpui-shell --outfile=main.js",
