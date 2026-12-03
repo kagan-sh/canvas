@@ -29,7 +29,7 @@ the store see the result.
 
 | Power | Why |
 | --- | --- |
-| `areas: database, threads` | Saves each canvas in kagan's database; reads thread titles to paste a note |
+| `areas: database, threads` | Saves each canvas in the plugin's own database file; reads thread titles to paste a note |
 | `clipboard.write` | Put a PNG of the drawing on the clipboard (`writeClipboardPng`) |
 | no network, no run, no read, no clipboard read | Nothing in the plugin needs them |
 

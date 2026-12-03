@@ -7,7 +7,7 @@ export const UNDO_DEPTH = 25;
 
 export type Store = ReturnType<typeof createStore>;
 
-/** The canvas store over any row source: kagan's database in the app, a Map in tests. */
+/** The canvas store over any row source: the plugin's own database file in the app, a Map in tests. */
 export function createStore(rows: CanvasRows) {
   let migrated: Promise<unknown> | null = null;
   let chain: Promise<unknown> = Promise.resolve();

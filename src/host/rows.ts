@@ -6,7 +6,7 @@ import { docSchema, elementSchema, type Doc, type Element } from "../model.ts";
 export type Row = { doc: string; history: string; future: string };
 export type Steps = { history: Element[][]; future: Element[][] };
 
-/** Where the store keeps its rows: kagan's database in the app, a Map in tests. */
+/** Where the store keeps its rows: the plugin's own database file in the app, a Map in tests. */
 export type CanvasRows = {
   migrate(): Promise<unknown>;
   get(name: string): Promise<Row | undefined>;

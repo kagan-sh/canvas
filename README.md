@@ -88,7 +88,7 @@ The `canvas` skill teaches an agent to draw a readable diagram. Undo covers agen
 | --- | --- |
 | macOS | Supported |
 | Windows | Supported |
-| Linux | Supported on X11. A Wayland-only session needs XWayland for the panel. **Copy as image** is off: the system clipboard has no PNG on Linux. The menu row names the two systems that have it. |
+| Linux | Supported on X11. A Wayland-only session needs XWayland for the panel. **Copy as image** is off: kagan cannot put a PNG on the clipboard on Linux. The menu row names the two systems that have it. |
 
 The panel is a web page, so `kg ui` cannot drive it or take a screenshot of it. The tests drive the built page in headless Chromium with `npm run test:ui`. CI runs the type check, the tests, the page test and `kg plugin check` on macOS, Windows and Linux.
 

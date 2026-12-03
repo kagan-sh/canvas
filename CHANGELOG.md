@@ -5,7 +5,7 @@
 ### Changed
 
 - A copied selection carries a new tag in the clipboard text. A clip copied before this version does not paste.
-- The image copy says where the clipboard has no PNG. On Linux, the menu row is off and names macOS and Windows. The README and `DESIGN.md` give the reason.
+- The image copy says where kagan cannot put a PNG on the clipboard. On Linux, the menu row is off and names macOS and Windows. The README and `DESIGN.md` give the reason.
 - The panel's CSS comes from the panel's own files. A word in the README cannot change the bundle.
 - CI: the type check, the tests, the page test and `kg plugin check` run on macOS, Windows and Linux. The check fails when `main.js` or `ui/` does not match its source.
 - The comparison note with another product is gone. `DESIGN.md` replaces `PORT.md` and describes the plugin in kagan's own words.
