@@ -43,18 +43,15 @@ export function changes(before: Doc, after: Doc, added: string[]): string {
 
 /** The note the panel's Send pastes into a thread. It points at the canvas instead of pasting it. */
 export function shareText(doc: Doc, note: string): string {
-  const body = note.trim();
+  const body = note.trim().replace(/\s+/g, " ");
   return [
-    ...(body === "" ? [] : [body, ""]),
-    `The canvas beside you is "${doc.name}". Run this to see what is on it:`,
-    "",
-    `kg canvas show ${shellWord(doc.name)}`,
-    "",
+    ...(body === "" ? [] : [body]),
+    `The canvas beside you is "${doc.name}". Run this to see what is on it: kg canvas show ${shellWord(doc.name)}.`,
     "Draw on it with the canvas_edit tool; the canvas skill says how.",
     body === ""
       ? "In one or two sentences, tell me what you see. Ask whether I want to draw or change anything."
       : "Then do what I asked.",
-  ].join("\n");
+  ].join(" ");
 }
 
 /**

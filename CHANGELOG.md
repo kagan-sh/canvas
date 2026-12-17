@@ -1,9 +1,12 @@
 # Changelog
 
-## Unreleased
+## 1.1.0 (2026-12-17)
 
 ### Changed
 
+- Runs on kagan 0.27.0 or later and the web plugin model: the entry is an ES module job loop with no native view imports.
+- Send pastes the share note as one line, as kagan's paste call requires.
+- The panel follows host theme changes without a one-second timer.
 - A copied selection carries a new tag in the clipboard text. A clip copied before this version does not paste.
 - The image copy says where kagan cannot put a PNG on the clipboard. On Linux, the menu row is off and names macOS and Windows. The README and `DESIGN.md` give the reason.
 - The panel's CSS comes from the panel's own files. A word in the README cannot change the bundle.

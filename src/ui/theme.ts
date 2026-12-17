@@ -16,12 +16,10 @@ export function useTheme(): Theme {
     observer.observe(document.head, { childList: true, subtree: true, characterData: true, attributes: true });
     const query = window.matchMedia("(prefers-color-scheme: dark)");
     query.addEventListener("change", update);
-    const timer = setInterval(update, 1000);
     update();
     return () => {
       observer.disconnect();
       query.removeEventListener("change", update);
-      clearInterval(timer);
     };
   }, []);
   return theme;

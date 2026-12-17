@@ -1,5 +1,5 @@
-// A stand-in for the kagan host modules main.ts imports. The test loader maps `kagan/*` and
-// `gpui-kit` here, so the production job dispatch, store, and SQL adapter run in node:test.
+// A stand-in for the kagan host modules main.ts imports. The test loader maps `kagan/*` here,
+// so the production job dispatch, store, and SQL adapter run in node:test.
 const state = {
   queue: [],
   waiter: null,
@@ -14,8 +14,6 @@ const state = {
   threads: [{ id: "thr_1", projectId: "proj_1", title: "This thread", status: "idle" }],
   projects: [{ id: "proj_1", name: "My App" }],
 };
-
-export class View {}
 
 export function next() {
   if (state.queue.length > 0) return Promise.resolve(state.queue.shift());

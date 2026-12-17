@@ -5,7 +5,6 @@ var __export = (target, all) => {
 };
 
 // src/main.ts
-import { View } from "gpui-kit";
 import { fail, next, reply } from "kagan/jobs";
 import { post } from "kagan/panel";
 import { context, log, onContextChanged, openPanel, pasteIntoThread, writeClipboardPng } from "kagan/host";
@@ -20827,16 +20826,13 @@ function changes(before, after, added) {
   ].filter((part) => part !== "").join("\n\n");
 }
 function shareText(doc2, note2) {
-  const body = note2.trim();
+  const body = note2.trim().replace(/\s+/g, " ");
   return [
-    ...body === "" ? [] : [body, ""],
-    `The canvas beside you is "${doc2.name}". Run this to see what is on it:`,
-    "",
-    `kg canvas show ${shellWord(doc2.name)}`,
-    "",
+    ...body === "" ? [] : [body],
+    `The canvas beside you is "${doc2.name}". Run this to see what is on it: kg canvas show ${shellWord(doc2.name)}.`,
     "Draw on it with the canvas_edit tool; the canvas skill says how.",
     body === "" ? "In one or two sentences, tell me what you see. Ask whether I want to draw or change anything." : "Then do what I asked."
-  ].join("\n");
+  ].join(" ");
 }
 function normalizeName(name) {
   return name.normalize("NFKC").replace(/[​-‍﻿]/g, "").trim().toLowerCase().replace(/\s+/g, "-").slice(0, 80);
@@ -21202,29 +21198,33 @@ var deps = {
   threads: threadRows,
   writePng: writeClipboardPng
 };
-var Plugin = class extends View {
-  init(_props, cx) {
-    cx.spawn(async () => {
-      for (; ; ) {
-        const job = await next();
-        handle(job).then(
-          (value) => reply(job.id, value),
-          (error62) => fail(job.id, errorMessage(error62))
-        );
-      }
-    });
-    cx.spawn(async () => {
-      for (; ; ) {
-        const current = context();
-        await tell({ push: "context", threadId: current.threadId ?? null, projectId: current.projectId ?? null });
-        await onContextChanged();
-      }
-    });
+void jobLoop();
+void watchContext();
+async function jobLoop() {
+  for (; ; ) {
+    let job;
+    try {
+      job = await next();
+    } catch {
+      return;
+    }
+    handle(job).then(
+      (value) => reply(job.id, value),
+      (error62) => fail(job.id, errorMessage(error62))
+    );
   }
-  render() {
-    return "";
+}
+async function watchContext() {
+  for (; ; ) {
+    const current = context();
+    await tell({ push: "context", threadId: current.threadId ?? null, projectId: current.projectId ?? null });
+    try {
+      await onContextChanged();
+    } catch {
+      return;
+    }
   }
-};
+}
 async function tell(message) {
   await post(PANEL_ID, message).catch(() => void 0);
 }
@@ -21276,6 +21276,3 @@ async function threadRows(threadId2) {
     status: thread.status
   }));
 }
-export {
-  Plugin as default
-};

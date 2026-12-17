@@ -2,23 +2,12 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 
 import * as host from "../test/kagan-stub.mjs";
-import Plugin from "./main.ts";
+import "./main.ts";
 
-/** Starts the plugin's two loops and returns once they are waiting for work. */
+/** Waits until the plugin's loops are waiting for work. */
 async function start() {
   host.clear();
-  const plugin = new Plugin();
-  plugin.init(
-    {},
-    {
-      spawn(task) {
-        void task().catch(() => undefined);
-      },
-      notify() {},
-    },
-  );
   await new Promise((resolve) => setTimeout(resolve, 5));
-  return plugin;
 }
 
 const page = (id: number, call: string, fields: Record<string, unknown> = {}) => ({

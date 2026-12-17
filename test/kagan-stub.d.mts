@@ -1,4 +1,3 @@
-export class View {}
 export function next(): Promise<unknown>;
 export function reply(id: string, value: unknown): void;
 export function fail(id: string, message: string): void;
