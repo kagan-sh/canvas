@@ -1,6 +1,6 @@
 {
   "name": "kagan-plugin-canvas",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "private": true,
   "type": "module",
   "description": "A drawing canvas in the thread's side panel. You draw, agents draw, and you send what you see to any thread.",

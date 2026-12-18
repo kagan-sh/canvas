@@ -3,12 +3,14 @@
 const state = {
   queue: [],
   waiter: null,
+  contextWaiter: null,
   replies: [],
   failures: [],
   posted: [],
   panels: [],
   pastes: [],
   clipboard: [],
+  logs: [],
   context: { threadId: "thr_1", projectId: "proj_1", focused: true, theme: "light" },
   rows: new Map(),
   threads: [{ id: "thr_1", projectId: "proj_1", title: "This thread", status: "idle" }],
@@ -17,8 +19,8 @@ const state = {
 
 export function next() {
   if (state.queue.length > 0) return Promise.resolve(state.queue.shift());
-  return new Promise((resolve) => {
-    state.waiter = resolve;
+  return new Promise((resolve, reject) => {
+    state.waiter = { resolve, reject };
   });
 }
 
@@ -39,7 +41,9 @@ export function context() {
 }
 
 export function onContextChanged() {
-  return new Promise(() => {});
+  return new Promise((_resolve, reject) => {
+    state.contextWaiter = reject;
+  });
 }
 
 export async function openPanel(panelId) {
@@ -54,7 +58,9 @@ export function writeClipboardPng(base64) {
   state.clipboard.push(base64);
 }
 
-export function log() {}
+export function log(level, message) {
+  state.logs.push({ level, message });
+}
 
 export async function get(id) {
   const thread = state.threads.find((candidate) => candidate.id === id);
@@ -102,10 +108,24 @@ export function enqueue(job) {
   if (state.waiter !== null) {
     const wake = state.waiter;
     state.waiter = null;
-    wake(job);
+    wake.resolve(job);
     return;
   }
   state.queue.push(job);
+}
+
+/** Test control: make the pending job wait reject, as on unload or an unexpected loop failure. */
+export function failNext(message = "the plugin was unloaded") {
+  const waiter = state.waiter;
+  state.waiter = null;
+  waiter?.reject(new Error(message));
+}
+
+/** Test control: make the pending context wait reject. */
+export function failContext(message = "the plugin was unloaded") {
+  const reject = state.contextWaiter;
+  state.contextWaiter = null;
+  reject?.(new Error(message));
 }
 
 export function snapshot() {
@@ -116,6 +136,7 @@ export function snapshot() {
     panels: [...state.panels],
     pastes: [...state.pastes],
     clipboard: [...state.clipboard],
+    logs: [...state.logs],
     rows: new Map(state.rows),
   };
 }
@@ -128,6 +149,7 @@ export function clear() {
   state.panels.length = 0;
   state.pastes.length = 0;
   state.clipboard.length = 0;
+  state.logs.length = 0;
   state.rows.clear();
 }
 

@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.1.1 (2026-12-18)
+
+### Fixed
+
+- The Canvas command uses ⌘⇧O (Ctrl+Shift+O on Windows and Linux), a free key, because kagan's Pin action already takes ⌘⇧D.
+- Send puts a full stop between your note and the canvas command when your note has no end punctuation.
+- An unexpected stop in the plugin's job or context loop now writes the reason to the plugin log.
+
 ## 1.1.0 (2026-12-17)
 
 ### Changed

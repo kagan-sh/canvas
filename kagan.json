@@ -1,7 +1,7 @@
 {
   "id": "dev.kagan.canvas",
   "name": "Canvas",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "kagan": ">=0.27.0",
   "entry": "main.js",
   "icon": "icon.svg",
@@ -11,7 +11,7 @@
     "clipboard": { "read": false, "write": true }
   },
   "commands": [
-    { "id": "open", "title": "Canvas", "key": "secondary-shift-d", "when": "thread", "header": true }
+    { "id": "open", "title": "Canvas", "key": "secondary-shift-o", "when": "thread", "header": true }
   ],
   "ui": {
     "panels": [

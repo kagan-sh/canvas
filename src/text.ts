@@ -41,11 +41,15 @@ export function changes(before: Doc, after: Doc, added: string[]): string {
     .join("\n\n");
 }
 
+/** End punctuation a note may already have, so Send does not add a second mark. */
+const END_PUNCTUATION = /[.!?,;:…]$/;
+
 /** The note the panel's Send pastes into a thread. It points at the canvas instead of pasting it. */
 export function shareText(doc: Doc, note: string): string {
   const body = note.trim().replace(/\s+/g, " ");
+  const lead = body === "" ? [] : [END_PUNCTUATION.test(body) ? body : `${body}.`];
   return [
-    ...(body === "" ? [] : [body]),
+    ...lead,
     `The canvas beside you is "${doc.name}". Run this to see what is on it: kg canvas show ${shellWord(doc.name)}.`,
     "Draw on it with the canvas_edit tool; the canvas skill says how.",
     body === ""

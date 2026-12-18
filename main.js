@@ -20825,10 +20825,12 @@ function changes(before, after, added) {
     elsewhere === 0 ? "" : `${elsewhere} older layout note${elsewhere === 1 ? "" : "s"} elsewhere on the canvas; canvas_read lists them.`
   ].filter((part) => part !== "").join("\n\n");
 }
+var END_PUNCTUATION = /[.!?,;:…]$/;
 function shareText(doc2, note2) {
   const body = note2.trim().replace(/\s+/g, " ");
+  const lead = body === "" ? [] : [END_PUNCTUATION.test(body) ? body : `${body}.`];
   return [
-    ...body === "" ? [] : [body],
+    ...lead,
     `The canvas beside you is "${doc2.name}". Run this to see what is on it: kg canvas show ${shellWord(doc2.name)}.`,
     "Draw on it with the canvas_edit tool; the canvas skill says how.",
     body === "" ? "In one or two sentences, tell me what you see. Ask whether I want to draw or change anything." : "Then do what I asked."
@@ -21198,14 +21200,20 @@ var deps = {
   threads: threadRows,
   writePng: writeClipboardPng
 };
+var UNLOADED = "the plugin was unloaded";
 void jobLoop();
 void watchContext();
+function loopError(loop, error62) {
+  const message = errorMessage(error62);
+  if (message !== UNLOADED) log("error", `${loop} stopped: ${message}`);
+}
 async function jobLoop() {
   for (; ; ) {
     let job;
     try {
       job = await next();
-    } catch {
+    } catch (error62) {
+      loopError("job loop", error62);
       return;
     }
     handle(job).then(
@@ -21220,7 +21228,8 @@ async function watchContext() {
     await tell({ push: "context", threadId: current.threadId ?? null, projectId: current.projectId ?? null });
     try {
       await onContextChanged();
-    } catch {
+    } catch (error62) {
+      loopError("context loop", error62);
       return;
     }
   }

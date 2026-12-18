@@ -25,7 +25,7 @@ kg plugin install git:https://github.com/kagan-sh/canvas@main
 
 Approve **database**, **threads** and **clipboard write** in the window. Kagan enables the plugin. Needs kagan 0.27.0 or later.
 
-Open the panel with **Canvas** in the thread header, or press ⌘⇧D (Ctrl+Shift+D on Windows and Linux).
+Open the panel with **Canvas** in the thread header, or press ⌘⇧O (Ctrl+Shift+O on Windows and Linux).
 
 The demo above is the real panel page with fixture data, not a screen capture.
 

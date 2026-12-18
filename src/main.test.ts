@@ -80,3 +80,15 @@ test("a malformed page message is answered, and a failed job is reported", async
   assert.equal(host.snapshot().replies.find((item) => item.id === "21")?.value.isError, true);
   assert.match(host.snapshot().replies.find((item) => item.id === "21")?.value.text, /No canvas named "nope"/);
 });
+
+test("unexpected loop rejections are logged", async () => {
+  await start();
+  host.failContext("context broke");
+  await host.until(() => host.snapshot().logs.some((entry) => entry.message === "context loop stopped: context broke"));
+  host.failNext("job broke");
+  await host.until(() => host.snapshot().logs.some((entry) => entry.message === "job loop stopped: job broke"));
+  assert.deepEqual(
+    host.snapshot().logs.map((entry) => entry.level),
+    ["error", "error"],
+  );
+});

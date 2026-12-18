@@ -25,15 +25,23 @@ const deps: Deps = {
   writePng: writeClipboardPng,
 };
 
+const UNLOADED = "the plugin was unloaded";
+
 void jobLoop();
 void watchContext();
+
+function loopError(loop: string, error: unknown): void {
+  const message = errorMessage(error);
+  if (message !== UNLOADED) log("error", `${loop} stopped: ${message}`);
+}
 
 async function jobLoop(): Promise<void> {
   for (;;) {
     let job: Job;
     try {
       job = await next();
-    } catch {
+    } catch (error) {
+      loopError("job loop", error);
       return;
     }
     handle(job).then(
@@ -49,7 +57,8 @@ async function watchContext(): Promise<void> {
     await tell({ push: "context", threadId: current.threadId ?? null, projectId: current.projectId ?? null });
     try {
       await onContextChanged();
-    } catch {
+    } catch (error) {
+      loopError("context loop", error);
       return;
     }
   }
